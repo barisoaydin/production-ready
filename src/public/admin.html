@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="header-badge">Admin</div>
+        <h1>Admin Panel</h1>
+        <p class="subtitle">Tüm kayıtları görüntüle, filtrele, yeni kayıt ekle ve silme işlemlerini yönet.</p>
+        <a class="admin-link" href="/">Kullanıcı Paneline Dön</a>
+      </header>
+
+      <section class="section grid-2">
+        <article class="card panel">
+          <h2>Admin Login</h2>
+          <form id="adminLoginForm" class="form">
+            <label class="field">
+              <span>Email</span>
+              <input id="adminEmail" type="email" placeholder="admin@mail.com" required />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input id="adminPassword" type="password" placeholder="Parola" required />
+            </label>
+            <button type="submit">Login as Admin</button>
+          </form>
+        </article>
+      </section>
+
+      <div id="adminProtectedArea" class="is-hidden">
+        <section class="section grid-2">
+          <article class="card panel">
+            <div class="panel-head">
+              <h2>Session</h2>
+              <button id="adminLogoutBtn" class="secondary" type="button">Logout</button>
+            </div>
+            <p id="adminSessionInfo" class="status-chip">Token yok</p>
+            <label class="field">
+              <span>JWT Token</span>
+              <textarea id="adminTokenPreview" rows="4" readonly placeholder="Admin token burada görünecek"></textarea>
+            </label>
+            <button id="loadAllBtn" type="button">Tüm Kayıtları Yükle</button>
+          </article>
+        </section>
+
+        <section class="section">
+          <article class="card panel">
+          <h2>Kullanıcı Yönetimi</h2>
+
+          <form id="userFilterForm" class="inline-form">
+            <label class="field">
+              <span>Email filtre</span>
+              <input id="userFilterEmail" type="text" placeholder="ornek@mail.com" />
+            </label>
+            <label class="field compact">
+              <span>Rol</span>
+              <select id="userFilterRole">
+                <option value="">Tümü</option>
+                <option value="ADMIN">ADMIN</option>
+                <option value="USER">USER</option>
+              </select>
+            </label>
+            <label class="field compact">
+              <span>Page</span>
+              <input id="userFilterPage" type="number" min="1" value="1" />
+            </label>
+            <label class="field compact">
+              <span>Limit</span>
+              <input id="userFilterLimit" type="number" min="1" max="100" value="10" />
+            </label>
+            <button type="submit">Filtrele</button>
+          </form>
+
+          <form id="createUserForm" class="form">
+            <h3>Yeni Kullanıcı Ekle</h3>
+            <label class="field">
+              <span>Email</span>
+              <input id="createUserEmail" type="email" required />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input id="createUserPassword" type="password" minlength="8" required />
+            </label>
+            <label class="field compact">
+              <span>Rol</span>
+              <select id="createUserRole">
+                <option value="USER">USER</option>
+                <option value="ADMIN">ADMIN</option>
+              </select>
+            </label>
+            <button type="submit">Kullanıcı Ekle</button>
+          </form>
+
+            <h3>Kullanıcı Listesi</h3>
+            <div class="data-window">
+              <div class="data-window-head user-grid-head">
+                <span>Kullanıcı</span>
+                <span>Rol</span>
+                <span>Hash</span>
+                <span>İşlem</span>
+              </div>
+              <ul id="userList" class="list user-grid"></ul>
+            </div>
+          </article>
+        </section>
+
+        <section class="section card panel">
+          <h2>Response Output</h2>
+          <pre id="adminOutput" class="output"></pre>
+        </section>
+      </div>
+    </main>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>
