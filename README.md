@@ -1,53 +1,104 @@
-# Production Ready API (Express + TypeScript + Prisma)
+# Production Ready API
 
-Bu proje aşağıdaki gereksinimleri içerir:
+## Overview
+This project is a production-ready backend starter built with Express, TypeScript, and Prisma.
 
-- JWT authentication
-- Role-based authorization (`ADMIN` / `USER`)
-- SQL ilişkisel tasarım (`User` -> `Post`, `User` -> `AuditLog`) — local demo için SQLite
-- Middleware yapısı (auth, role, validation, pagination, error)
-- Error handling (merkezi)
-- Validation (`zod`)
-- Pagination
-- Logging (`morgan` + basit logger)
-- `.env` config (`zod` ile doğrulama)
-- MVC folder structure
+It provides a secure and modular API architecture with JWT authentication, role-based authorization, validation layers, centralized error handling, and an admin panel for user management.
 
-## Kurulum
+The goal is to offer a clean, scalable base for real-world REST API development.
 
-1. `.env.example` dosyasını `.env` olarak kopyala.
-2. Paketleri kur:
+## Key Features
+- JWT-based authentication system (register / login)
+- Role-based access control (`ADMIN` / `USER`)
+- User and post domain modules with layered architecture
+- Admin panel for user listing, filtering, create and delete actions
+- Request validation with `zod`
+- Pagination middleware and query normalization
+- Centralized error handling and consistent API responses
+- Prisma ORM with relational schema (`User`, `Post`, `AuditLog`)
+- Environment variable validation
 
+## Technical Details
+The application is structured with modular route-controller-service layers and middleware-based request flow.
+
+It demonstrates:
+- Authentication and authorization with JWT
+- Asynchronous API workflows (`async/await`)
+- ORM-based relational data management via Prisma
+- Input validation and safe request parsing
+- Dynamic frontend interaction for auth/admin operations
+- Maintainable and extensible folder structure
+
+## Technologies Used
+- TypeScript
+- Node.js
+- Express.js
+- Prisma ORM
+- SQLite (default local database)
+- Zod
+- JSON Web Token (`jsonwebtoken`)
+- HTML5, CSS3, Vanilla JavaScript (frontend demo)
+
+## Installation
+1. Clone the repository
+```bash
+git clone https://github.com/barisoaydin/production-ready.git
+```
+
+2. Navigate to the project directory
+```bash
+cd production-ready
+```
+
+3. Install dependencies
 ```bash
 npm install
 ```
 
-3. Prisma client üret ve migration çalıştır:
+4. Create environment file
+```bash
+copy .env.example .env
+```
 
+5. Generate Prisma client and run migrations
 ```bash
 npx prisma generate
 npx prisma migrate dev --name init
 ```
 
-4. Uygulamayı başlat:
+6. (Optional) Create default admin user
+```bash
+node scripts/create-admin.js
+```
 
+7. Run the project
 ```bash
 npm run dev
 ```
 
-## Endpoint Örnekleri
-
+## API Endpoints (Examples)
 - `POST /api/v1/auth/register`
 - `POST /api/v1/auth/login`
-- `GET /api/v1/users/me` (auth)
-- `GET /api/v1/users` (admin)
-- `POST /api/v1/posts` (auth)
-- `GET /api/v1/posts?page=1&limit=10` (auth)
+- `GET /api/v1/users/me`
+- `GET /api/v1/users` (ADMIN)
+- `POST /api/v1/users` (ADMIN)
+- `DELETE /api/v1/users/:id` (ADMIN)
+- `POST /api/v1/posts`
+- `GET /api/v1/posts?page=1&limit=10`
 
 ## Frontend Demo
-
-- Tarayıcıdan aç: `http://localhost:4000/`
-- Bu ekranda register sadece normal kullanıcı (`USER`) oluşturur.
 - User panel: `http://localhost:4000/`
 - Admin panel: `http://localhost:4000/admin`
-- Admin panelde login sonrası admin endpoint (`GET /api/v1/users`) test edilebilir.
+- Default admin credentials:
+	- Email: `admin@example.com`
+	- Password: `admin123`
+
+## Future Improvements
+- Refresh token and session management strategy
+- Rate limiting and brute-force protection
+- Email verification and password reset flows
+- Automated tests (unit/integration/e2e)
+- CI/CD pipeline and deployment templates
+
+## License
+MIT License
